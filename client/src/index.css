@@ -27,3 +27,6 @@ th, td { text-align: left; padding: .7rem; border-bottom: 1px solid #e5e7eb; }
 .matches { position: absolute; z-index: 1; width: 100%; max-height: 16rem; overflow-y: auto; margin: .25rem 0 0; padding: .25rem; list-style: none; background: #fff; border: 1px solid #c5ccd6; border-radius: 8px; }
 .matches button { width: 100%; padding: .6rem; border: 0; background: none; text-align: left; font: inherit; cursor: pointer; }
 .matches button:hover, .matches button:focus { background: #e8eefc; }
+.field select { padding: .65rem; border: 1px solid #c5ccd6; border-radius: 8px; font: inherit; background: #fff; }
+.field [aria-invalid="true"] { border-color: #b91c1c; }
+.back { display: inline-block; margin-bottom: .5rem; padding: .4rem .8rem; border: 1px solid #c5ccd6; border-radius: 8px; background: #fff; text-decoration: none; color: #1c2430; }

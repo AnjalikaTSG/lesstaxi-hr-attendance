@@ -1,8 +1,11 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+
+const MAIN_PAGES = ['/employees', '/attendance'];
 
 export function Layout() {
   const { user, logout } = useAuth();
+  const { pathname } = useLocation();
   return (
     <>
       <nav className="nav">
@@ -12,7 +15,10 @@ export function Layout() {
         <span>{user.fullName}</span>
         <button onClick={logout}>Log out</button>
       </nav>
-      <main className="page"><Outlet /></main>
+      <main className="page">
+        {!MAIN_PAGES.includes(pathname) && <Link className="back" to="/">← Back</Link>}
+        <Outlet />
+      </main>
     </>
   );
 }

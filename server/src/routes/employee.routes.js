@@ -10,6 +10,7 @@ export const createEmployeeRoutes = ({ employeeController, authenticate }) => {
 
   router.get('/', employeeController.list);
   router.post('/', validate(employeeSchema), employeeController.create);
+  router.get('/options', employeeController.options);
   router.get('/:id', employeeController.get);
   router.put('/:id', validate(employeeSchema), employeeController.update);
   router.patch('/:id/deactivate', employeeController.deactivate);

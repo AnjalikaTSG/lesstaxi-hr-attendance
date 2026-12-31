@@ -10,8 +10,9 @@ export class ApiClient {
       return response.data;
     } catch (error) {
       const body = error.response?.data;
-      const details = body?.details?.map((d) => d.message).join('. ');
-      throw new Error(details || body?.message || 'Cannot reach the server', { cause: error });
+      const failure = new Error(body?.message || 'Cannot reach the server', { cause: error });
+      failure.fields = Object.fromEntries((body?.details ?? []).map((d) => [d.field, d.message]));
+      throw failure;
     }
   }
 }

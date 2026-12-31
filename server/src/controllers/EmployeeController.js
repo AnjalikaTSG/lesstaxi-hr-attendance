@@ -1,7 +1,11 @@
+import { DEPARTMENTS } from '../config/departments.js';
+
 export class EmployeeController {
   constructor(employeeService) {
     this.service = employeeService;
   }
+
+  options = (_req, res) => res.json({ departments: DEPARTMENTS });
 
   list = async (req, res) => {
     const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
