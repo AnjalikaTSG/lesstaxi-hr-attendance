@@ -6,3 +6,5 @@ export const formatDuration = (start, end) => {
   const minutes = Math.floor((new Date(end) - new Date(start)) / 60000);
   return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
 };
+
+export const formatMinutes = (minutes) => `${Math.floor(minutes / 60)}h ${minutes % 60}m`;

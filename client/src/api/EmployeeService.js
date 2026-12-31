@@ -1,7 +1,9 @@
 import { ApiClient } from './ApiClient';
 
 class EmployeeService extends ApiClient {
-  list(search) { return this.request('get', `/employees?search=${encodeURIComponent(search)}`); }
+  list(search, limit = 0) {
+    return this.request('get', `/employees?${new URLSearchParams({ search, limit })}`);
+  }
   get(id) { return this.request('get', `/employees/${id}`); }
   create(data) { return this.request('post', '/employees', data); }
   update(id, data) { return this.request('put', `/employees/${id}`, data); }

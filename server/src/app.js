@@ -5,6 +5,7 @@ import { NotFoundError } from './errors/AppError.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import { createAttendanceRoutes } from './routes/attendance.routes.js';
 import { createAuthRoutes } from './routes/auth.routes.js';
+import { createReportRoutes } from './routes/report.routes.js';
 import { createEmployeeRoutes } from './routes/employee.routes.js';
 
 export const createApp = (container) => {
@@ -19,6 +20,7 @@ export const createApp = (container) => {
   app.use('/api/auth', createAuthRoutes(container));
   app.use('/api/employees', createEmployeeRoutes(container));
   app.use('/api/attendance', createAttendanceRoutes(container));
+  app.use('/api/reports', createReportRoutes(container));
 
   app.use(() => { throw new NotFoundError('Route not found'); });
   app.use(errorHandler);

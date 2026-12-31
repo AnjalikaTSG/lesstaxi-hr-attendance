@@ -18,3 +18,12 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #f3f5f8; color
 .table-wrap { overflow-x: auto; background: #fff; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .7rem; border-bottom: 1px solid #e5e7eb; }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; }
+.filters select, .filters input { padding: .6rem; font: inherit; }
+.nav { flex-wrap: wrap; }
+.filters { align-items: flex-start; }
+.picker { position: relative; width: min(100%, 20rem); }
+.picker input { width: 100%; }
+.matches { position: absolute; z-index: 1; width: 100%; max-height: 16rem; overflow-y: auto; margin: .25rem 0 0; padding: .25rem; list-style: none; background: #fff; border: 1px solid #c5ccd6; border-radius: 8px; }
+.matches button { width: 100%; padding: .6rem; border: 0; background: none; text-align: left; font: inherit; cursor: pointer; }
+.matches button:hover, .matches button:focus { background: #e8eefc; }

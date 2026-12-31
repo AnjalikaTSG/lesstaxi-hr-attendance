@@ -11,3 +11,15 @@ export const validate = (schema) => (req, _res, next) => {
   req.body = result.data;
   next();
 };
+
+// Express 5 does not allow replacing req.query, so the clean values go in res.locals
+export const validateQuery = (schema) => (req, res, next) => {
+  const result = schema.safeParse(req.query);
+  if (!result.success) {
+    throw new ValidationError(
+      result.error.issues.map((issue) => ({ field: issue.path.join('.'), message: issue.message })),
+    );
+  }
+  res.locals.query = result.data;
+  next();
+};

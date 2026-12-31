@@ -8,6 +8,7 @@ import { EmployeesPage } from './pages/EmployeesPage';
 import { ChangePasswordPage } from './pages/ChangePasswordPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
+import { ReportPage } from './pages/ReportPage';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/employees" element={<EmployeesPage />} />
           <Route path="/employees/new" element={<AddEmployeePage />} />
           <Route path="/employees/:id" element={<EmployeeProfilePage />} />
+          <Route path="/reports" element={<ReportPage />} />
         </Route>
       </Route>
       <Route element={<ProtectedRoute roles={['employee']} />}>

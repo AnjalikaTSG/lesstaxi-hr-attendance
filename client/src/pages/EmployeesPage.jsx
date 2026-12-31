@@ -21,7 +21,7 @@ export function EmployeesPage() {
         <h1>Employees</h1>
         <Link className="button" to="/employees/new">Add employee</Link>
       </div>
-      <input className="search" placeholder="Search by name" value={search} onChange={(e) => setSearch(e.target.value)} />
+      <input className="search" placeholder="Search by name or employee number" value={search} onChange={(e) => setSearch(e.target.value)} />
       {error && <p className="error">{error}</p>}
       <div className="table-wrap">
         <table>

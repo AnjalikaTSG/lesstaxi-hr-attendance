@@ -5,7 +5,8 @@ export class EmployeeController {
 
   list = async (req, res) => {
     const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
-    res.json({ employees: await this.service.list(search) });
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 0, 0), 50);
+    res.json({ employees: await this.service.list(search, limit) });
   };
 
   get = async (req, res) => res.json({ employee: await this.service.get(req.params.id) });

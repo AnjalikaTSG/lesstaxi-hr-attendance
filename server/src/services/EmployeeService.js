@@ -9,10 +9,13 @@ export class EmployeeService {
     this.passwords = passwordService;
   }
 
-  list(search = '') {
+  list(search = '', limit = 0) {
     const filter = { role: ROLES.EMPLOYEE };
-    if (search) filter.fullName = { $regex: escapeRegex(search), $options: 'i' };
-    return this.users.find(filter, { fullName: 1 });
+    if (search) {
+      const match = { $regex: escapeRegex(search), $options: 'i' };
+      filter.$or = [{ fullName: match }, { employeeId: match }];
+    }
+    return this.users.find(filter, { fullName: 1 }).limit(limit); // 0 means no limit
   }
 
   async get(id) {

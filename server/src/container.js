@@ -2,6 +2,8 @@
 import { AttendanceController } from './controllers/AttendanceController.js';
 import { AttendanceRepository } from './repositories/AttendanceRepository.js';
 import { AttendanceService } from './services/AttendanceService.js';
+import { ReportController } from './controllers/ReportController.js';
+import { ReportService } from './services/ReportService.js';
 import { AuthController } from './controllers/AuthController.js';
 import { createAuthenticate } from './middlewares/auth.js';
 import { EmployeeController } from './controllers/EmployeeController.js';
@@ -14,12 +16,14 @@ export const createContainer = ({ config, userRepository, attendanceRepository =
   const passwordService = new PasswordService();
   const tokenService = new TokenService(config.jwtSecret, config.jwtExpiresIn);
   const authService = new AuthService({ userRepository, passwordService, tokenService });
+  const employeeService = new EmployeeService({ userRepository, passwordService });
 
   return {
     passwordService,
     authController: new AuthController(authService, config),
-    employeeController: new EmployeeController(new EmployeeService({ userRepository, passwordService })),
+    employeeController: new EmployeeController(employeeService),
     attendanceController: new AttendanceController(new AttendanceService({ attendanceRepository })),
+    reportController: new ReportController(new ReportService({ employeeService, attendanceRepository })),
     authenticate: createAuthenticate({ tokenService, userRepository }),
   };
 };

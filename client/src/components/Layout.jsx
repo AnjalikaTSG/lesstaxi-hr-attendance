@@ -7,7 +7,7 @@ export function Layout() {
     <>
       <nav className="nav">
         {user.role === 'admin'
-          ? <Link to="/employees">Employees</Link>
+          ? <><Link to="/employees">Employees</Link><Link to="/reports">Monthly report</Link></>
           : <Link to="/attendance">My attendance</Link>}
         <span>{user.fullName}</span>
         <button onClick={logout}>Log out</button>
