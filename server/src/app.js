@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { NotFoundError } from './errors/AppError.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 import { createAuthRoutes } from './routes/auth.routes.js';
+import { createEmployeeRoutes } from './routes/employee.routes.js';
 
 export const createApp = (container) => {
   const app = express();
@@ -15,6 +16,7 @@ export const createApp = (container) => {
 
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
   app.use('/api/auth', createAuthRoutes(container));
+  app.use('/api/employees', createEmployeeRoutes(container));
 
   app.use(() => { throw new NotFoundError('Route not found'); });
   app.use(errorHandler);
