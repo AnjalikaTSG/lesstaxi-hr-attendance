@@ -30,3 +30,7 @@ th, td { text-align: left; padding: .7rem; border-bottom: 1px solid #e5e7eb; }
 .field select { padding: .65rem; border: 1px solid #c5ccd6; border-radius: 8px; font: inherit; background: #fff; }
 .field [aria-invalid="true"] { border-color: #b91c1c; }
 .back { display: inline-block; margin-bottom: .5rem; padding: .4rem .8rem; border: 1px solid #c5ccd6; border-radius: 8px; background: #fff; text-decoration: none; color: #1c2430; }
+.password { position: relative; display: flex; }
+.password input { width: 100%; padding-right: 2.8rem; }
+.password button { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); padding: .3rem; border: 0; background: none; color: #52607a; cursor: pointer; }
+.password input::-ms-reveal { display: none; }

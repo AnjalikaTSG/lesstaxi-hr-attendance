@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { FormCard } from '../components/FormCard';
-import { Input } from '../components/Input';
+import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../context/AuthContext';
 import { useForm } from '../hooks/useForm';
 
@@ -16,9 +16,9 @@ export function ChangePasswordPage() {
 
   return (
     <FormCard title="Change password" form={form} submitLabel="Update password">
-      <Input label="Current password" name="currentPassword" error={form.errors.currentPassword} type="password" value={form.values.currentPassword} onChange={form.handleChange} />
-      <Input label="New password (8+ characters, letters and numbers)" name="newPassword" error={form.errors.newPassword} type="password" minLength={8} value={form.values.newPassword} onChange={form.handleChange} />
-      <Input label="Confirm new password" name="confirmPassword" type="password" error={form.errors.confirmPassword} value={form.values.confirmPassword} onChange={form.handleChange} />
+      <PasswordInput label="Current password" name="currentPassword" error={form.errors.currentPassword} value={form.values.currentPassword} onChange={form.handleChange} />
+      <PasswordInput label="New password (8+ characters, letters and numbers)" name="newPassword" error={form.errors.newPassword} minLength={8} value={form.values.newPassword} onChange={form.handleChange} />
+      <PasswordInput label="Confirm new password" name="confirmPassword" error={form.errors.confirmPassword} value={form.values.confirmPassword} onChange={form.handleChange} />
     </FormCard>
   );
 }
