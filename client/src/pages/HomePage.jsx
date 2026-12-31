@@ -3,5 +3,5 @@ import { useAuth } from '../context/AuthContext';
 
 export function HomePage() {
   const { user } = useAuth();
-  return <Navigate to={user.role === 'admin' ? '/employees' : '/attendance'} replace />;
+  return <Navigate to={user.role === 'admin' ? '/dashboard' : '/attendance'} replace />;
 }

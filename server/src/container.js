@@ -1,3 +1,4 @@
+import { DashboardService } from './services/DashboardService.js';
 // All objects are created and connected here (dependency injection)
 import { AttendanceController } from './controllers/AttendanceController.js';
 import { AttendanceRepository } from './repositories/AttendanceRepository.js';
@@ -20,6 +21,7 @@ export const createContainer = ({ config, userRepository, attendanceRepository =
 
   return {
     passwordService,
+    dashboardService: new DashboardService({ userRepository, attendanceRepository }),
     authController: new AuthController(authService, config),
     employeeController: new EmployeeController(employeeService),
     attendanceController: new AttendanceController(new AttendanceService({ attendanceRepository })),

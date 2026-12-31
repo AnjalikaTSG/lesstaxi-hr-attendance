@@ -1,3 +1,4 @@
+import { createDashboardRoutes } from './routes/dashboard.routes.js';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import helmet from 'helmet';
@@ -20,6 +21,7 @@ export const createApp = (container) => {
   app.use('/api/auth', createAuthRoutes(container));
   app.use('/api/employees', createEmployeeRoutes(container));
   app.use('/api/attendance', createAttendanceRoutes(container));
+  app.use('/api/dashboard', createDashboardRoutes(container));
   app.use('/api/reports', createReportRoutes(container));
 
   app.use(() => { throw new NotFoundError('Route not found'); });

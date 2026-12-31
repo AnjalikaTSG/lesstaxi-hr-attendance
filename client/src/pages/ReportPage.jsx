@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { reportService } from '../api/ReportService';
 import { EmployeePicker } from '../components/EmployeePicker';
+import { BarChart } from '../components/BarChart';
+import { Button } from '../components/Button';
 import { SessionTable } from '../components/SessionTable';
+import { downloadReportPdf } from '../utils/pdf';
+import { downloadReportCsv } from '../utils/export';
 import { formatMinutes } from '../utils/format';
 
 const currentMonth = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Colombo' }).slice(0, 7);
@@ -37,6 +41,15 @@ export function ReportPage() {
       {report && (
         <>
           <h2>Total for the month: {formatMinutes(report.totalMinutes)}</h2>
+          <p>{report.employee.fullName} ({report.employee.employeeId}), {report.month}</p>
+          <div className="actions">
+            <Button onClick={() => downloadReportCsv(report)}>Export CSV</Button>
+            <Button onClick={() => downloadReportPdf(report)}>Download PDF</Button>
+          </div>
+          {report.days.length > 0 && (
+            <BarChart title="Hours per day"
+              data={report.days.map((d) => ({ label: d.date.slice(5), value: Math.round(d.totalMinutes / 6) / 10 }))} />
+          )}
           {!report.days.length && <p>No attendance in this month.</p>}
           {report.days.map((day) => (
             <section key={day.date}>

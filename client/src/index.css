@@ -34,3 +34,14 @@ th, td { text-align: left; padding: .7rem; border-bottom: 1px solid #e5e7eb; }
 .password input { width: 100%; padding-right: 2.8rem; }
 .password button { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); padding: .3rem; border: 0; background: none; color: #52607a; cursor: pointer; }
 .password input::-ms-reveal { display: none; }
+.panel { background: #fff; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; }
+.stat { font-size: 2rem; }
+.bar-row { display: grid; grid-template-columns: minmax(4rem, 10rem) 1fr 3rem; gap: .75rem; align-items: center; margin: .5rem 0; }
+.bar-track { background: #e8eefc; border-radius: 4px; }
+.bar { height: 1rem; border-radius: 4px; background: #1d4ed8; }
+.actions { display: flex; gap: .75rem; margin-bottom: 1rem; }
+@media print {
+  .nav, .back, .actions, .filters { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
