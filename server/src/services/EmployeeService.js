@@ -4,7 +4,8 @@ import { ROLES } from '../models/User.js';
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export class EmployeeService {
-  constructor({ userRepository, passwordService }) {
+  constructor({ userRepository, passwordService, emailService }) {
+    this.email = emailService;
     this.users = userRepository;
     this.passwords = passwordService;
   }
@@ -28,7 +29,8 @@ export class EmployeeService {
     const temporaryPassword = this.passwords.generateTemporary();
     const passwordHash = await this.passwords.hash(temporaryPassword);
     const employee = await this.users.create({ ...data, passwordHash, role: ROLES.EMPLOYEE });
-    return { employee, temporaryPassword };
+    const emailSent = await this.email.sendCredentials(employee, temporaryPassword);
+    return { employee, temporaryPassword, emailSent };
   }
 
   async update(id, data) {

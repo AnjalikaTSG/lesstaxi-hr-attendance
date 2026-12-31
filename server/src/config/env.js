@@ -12,4 +12,7 @@ export const env = Object.freeze({
   mongoUri: required('MONGODB_URI'),
   jwtSecret: required('JWT_SECRET'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
+  brevoApiKey: process.env.BREVO_API_KEY,
+  mailFrom: process.env.MAIL_FROM,
+  appUrl: process.env.APP_URL,
 });

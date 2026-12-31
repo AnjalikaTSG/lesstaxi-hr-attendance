@@ -1,4 +1,5 @@
 import { DashboardService } from './services/DashboardService.js';
+import { EmailService } from './services/EmailService.js';
 // All objects are created and connected here (dependency injection)
 import { AttendanceController } from './controllers/AttendanceController.js';
 import { AttendanceRepository } from './repositories/AttendanceRepository.js';
@@ -17,7 +18,7 @@ export const createContainer = ({ config, userRepository, attendanceRepository =
   const passwordService = new PasswordService();
   const tokenService = new TokenService(config.jwtSecret, config.jwtExpiresIn);
   const authService = new AuthService({ userRepository, passwordService, tokenService });
-  const employeeService = new EmployeeService({ userRepository, passwordService });
+  const employeeService = new EmployeeService({ userRepository, passwordService, emailService: new EmailService(config) });
 
   return {
     passwordService,
