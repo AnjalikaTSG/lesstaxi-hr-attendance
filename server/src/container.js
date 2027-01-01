@@ -27,6 +27,6 @@ export const createContainer = ({ config, userRepository, attendanceRepository =
     employeeController: new EmployeeController(employeeService),
     attendanceController: new AttendanceController(new AttendanceService({ attendanceRepository })),
     reportController: new ReportController(new ReportService({ employeeService, attendanceRepository })),
-    authenticate: createAuthenticate({ tokenService, userRepository }),
+    authenticate: createAuthenticate({ tokenService, userRepository, config }),
   };
 };

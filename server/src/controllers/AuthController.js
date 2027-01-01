@@ -1,9 +1,9 @@
-const COOKIE_NAME = 'token';
+import { COOKIE_NAME, cookieOptions } from '../utils/cookie.js';
 
 export class AuthController {
-  constructor(authService, { isProduction }) {
+  constructor(authService, config) {
     this.authService = authService;
-    this.cookieOptions = { httpOnly: true, sameSite: 'lax', secure: isProduction, path: '/' };
+    this.cookieOptions = cookieOptions(config);
   }
 
   // Arrow functions keep "this" when Express calls these methods
@@ -25,7 +25,7 @@ export class AuthController {
 
   #sendSession(res, user, token) {
     res
-      .cookie(COOKIE_NAME, token, { ...this.cookieOptions, maxAge: 8 * 60 * 60 * 1000 })
+      .cookie(COOKIE_NAME, token, this.cookieOptions)
       .json({ user });
   }
 }

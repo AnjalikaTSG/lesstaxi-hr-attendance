@@ -1,6 +1,7 @@
 import { ForbiddenError, UnauthorizedError } from '../errors/AppError.js';
+import { COOKIE_NAME, cookieOptions } from '../utils/cookie.js';
 
-export const createAuthenticate = ({ tokenService, userRepository }) => async (req, _res, next) => {
+export const createAuthenticate = ({ tokenService, userRepository, config }) => async (req, res, next) => {
   const token = req.cookies?.token;
   if (!token) throw new UnauthorizedError();
 
@@ -16,6 +17,8 @@ export const createAuthenticate = ({ tokenService, userRepository }) => async (r
   if (!user || !user.isActive || user.tokenVersion !== payload.ver) throw new UnauthorizedError();
 
   req.user = user;
+  // Sliding expiry: each request restarts the idle timeout
+  res.cookie(COOKIE_NAME, tokenService.sign(user), cookieOptions(config));
   next();
 };
 
