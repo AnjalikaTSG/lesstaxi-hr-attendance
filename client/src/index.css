@@ -45,3 +45,10 @@ th, td { text-align: left; padding: .7rem; border-bottom: 1px solid #e5e7eb; }
   .nav, .back, .actions, .filters { display: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.nav { position: sticky; top: 0; z-index: 5; gap: .5rem; padding: .7rem 1rem; background: #172554; color: #fff; box-shadow: 0 2px 8px #0003; }
+.brand { margin-right: 1rem; font-size: 1.1rem; }
+.nav a { padding: .45rem .9rem; border-radius: 8px; color: #dbe4ff; text-decoration: none; }
+.nav a:hover { background: #ffffff1a; }
+.nav a.active { background: #1d4ed8; color: #fff; }
+.nav button { padding: .45rem .9rem; border: 1px solid #ffffff66; border-radius: 8px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+.nav button:hover { background: #ffffff1a; }
